@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Aditya Mulya Pratama — Product, Sustainability, Agriculture</title>
 <meta name="description" content="Aditya Mulya Pratama — product and sustainability builder in Pittsburgh, currently building Hermes Vision. Nine years across fisheries, clean energy, and sustainable supply chains in Southeast Asia." />
 <script>document.documentElement.className = 'js';</script>
@@ -132,6 +132,7 @@
 
   .nav-links {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
   }
 
@@ -149,12 +150,23 @@
     letter-spacing: var(--tracking-normal);
     text-decoration: none;
     cursor: pointer;
-    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 180ms ease, color 180ms ease, transform 120ms ease;
   }
 
-  .ghost-btn:hover {
+  /* Hover fill only where hover actually works (not touch) */
+  @media (hover: hover) {
+    .ghost-btn:hover {
+      background: var(--color-charcoal-text);
+      color: var(--color-canvas-white);
+    }
+  }
+
+  /* Touch feedback: momentary fill + press on tap */
+  .ghost-btn:active {
     background: var(--color-charcoal-text);
     color: var(--color-canvas-white);
+    transform: scale(0.97);
   }
 
   .ghost-btn.small { padding: 10px 18px; font-size: 14px; }
@@ -689,6 +701,8 @@
     padding: 24px 0 32px;
     border-top: 1px solid var(--color-subtle-gray);
     display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
     justify-content: space-between;
     align-items: center;
     font-size: 12px;
@@ -732,6 +746,7 @@
     .rec-row { grid-template-columns: 56px 1fr; row-gap: 4px; }
     .rec-row .result { grid-column: 2; text-align: left; }
     .sec-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+    footer { flex-direction: column; align-items: flex-start; gap: 10px; }
   }
 
   @media (max-width: 400px) {
@@ -739,6 +754,48 @@
     .contact-meta dt { padding-top: 12px; }
     .contact-meta dt:first-child { padding-top: 0; }
     .hero-meta { gap: 8px; }
+  }
+
+  /* ---------- Touch / coarse pointer ---------- */
+  @media (pointer: coarse) {
+    /* Comfortable 44px tap targets */
+    .ghost-btn { min-height: 44px; }
+    .ghost-btn.small {
+      min-height: 44px;
+      padding: 12px 20px;
+      font-size: 15px;
+    }
+    .nav-links { gap: 8px; }
+
+    /* Give inline links a real tap area without ballooning visually */
+    .now-link,
+    .contact-meta a {
+      display: inline-block;
+      min-height: 44px;
+      line-height: 44px;
+    }
+    footer a {
+      display: inline-block;
+      padding: 8px 2px;
+      min-height: 44px;
+      line-height: 28px;
+    }
+    footer { gap: 4px 16px; }
+  }
+
+  /* Safe-area insets for notched phones (viewport-fit=cover) */
+  @supports (padding: max(0px)) {
+    .wrap {
+      padding-left: max(32px, env(safe-area-inset-left));
+      padding-right: max(32px, env(safe-area-inset-right));
+    }
+    footer { padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+    @media (max-width: 560px) {
+      .wrap {
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+      }
+    }
   }
 
   /* ---------- Reduced motion ---------- */
