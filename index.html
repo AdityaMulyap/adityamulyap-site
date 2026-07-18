@@ -231,9 +231,28 @@
   }
 
   .hero-text p .accent {
+    position: relative;
+    z-index: 0;
     color: var(--color-charcoal-text);
-    box-shadow: inset 0 -0.42em 0 var(--color-highlight-yellow);
   }
+  /* Highlighter marker drawn as a wipeable bar behind the text. Shown fully by
+     default (no-JS / reduced-motion); .js wipes it in with the hero reveal. */
+  .hero-text p .accent::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 0.42em;
+    background: var(--color-highlight-yellow);
+    z-index: -1;
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  .js .hero-text p .accent::before {
+    transition: transform 550ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .js .hero:not(.in) .accent::before { transform: scaleX(0); }
 
   .hero-photo {
     position: relative;
@@ -704,6 +723,12 @@
     font-size: 12px;
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
+  }
+
+  /* Match the inline-link convention (.now-link, .contact-meta a). */
+  footer a { transition: opacity 150ms ease; }
+  @media (hover: hover) {
+    footer a:hover { opacity: 0.6; }
   }
 
   /* ---------- Reveal animation ---------- */
