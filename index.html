@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Aditya Mulya Pratama — Product, Sustainability, Agriculture</title>
-<meta name="description" content="Aditya Mulya Pratama — product and sustainability builder in Pittsburgh, currently building Hermes Vision. Nine years across fisheries, clean energy, and sustainable supply chains in Southeast Asia." />
+<title>Aditya Mulya Pratama · Product, Sustainability, Agriculture</title>
+<meta name="description" content="Aditya Mulya Pratama, product and sustainability builder in Pittsburgh, currently building Hermes Vision. Nine years across fisheries, clean energy, and sustainable supply chains in Southeast Asia." />
 <script>document.documentElement.className = 'js';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,7 +23,7 @@
     --text-body: 16px;
     --text-heading-sm: 19px;
     --text-heading: 24px;
-    /* Fluid heading scale — smooth from mobile to desktop, no stepped jumps */
+    /* Fluid heading scale: smooth from mobile to desktop, no stepped jumps */
     --text-display: clamp(2.75rem, 1.6rem + 5.4vw, 5.5rem);   /* 44 → 88px */
     --text-section: clamp(2rem, 1.35rem + 2.9vw, 3.25rem);    /* 32 → 52px */
     --text-contact: clamp(2.25rem, 1.1rem + 5vw, 5rem);       /* 36 → 80px */
@@ -708,7 +708,7 @@
     transform: none;
   }
 
-  /* Staggered reveal for grouped items — the work cards and ledger rows
+  /* Staggered reveal for grouped items: the work cards and ledger rows
      cascade in sequence instead of popping in all at once. Reuses the
      section reveal's easing/duration; only the delay is new. */
   .js .reveal .work-card,
@@ -940,9 +940,9 @@
         <span class="sec-folio">About</span>
       </div>
       <div class="about-grid">
-        <p class="about-lead">Nine years across fisheries, clean energy, sustainable supply chains, and portfolio investing in Southeast Asia.</p>
+        <p class="about-lead">Nine years across fisheries, clean energy, sustainable supply chains, and other agriculture portfolios in Southeast Asia.</p>
         <div class="about-body">
-          <p>The throughline has stayed the same — building the operational and commercial machinery that lets sustainability actually ship. Today that means product work at the edge of robotics and agtech.</p>
+          <p>The throughline has stayed the same: building the operational and commercial machinery that lets sustainability actually ship. Today that means product work at the edge of robotics and agtech.</p>
           <div class="about-facts">
             <span>Fisheries</span>
             <span>Clean energy</span>
@@ -996,21 +996,21 @@
 
       <div class="work-grid">
         <article class="work-card">
-          <div class="top-row"><span>2023 — 2025</span></div>
+          <div class="top-row"><span>2023–2025</span></div>
           <h3>LTKL</h3>
           <div class="role">Portfolio and Investments</div>
           <p>An association of Indonesian district governments advancing sustainable development and community welfare.</p>
         </article>
 
         <article class="work-card">
-          <div class="top-row"><span>2021 — 2023</span></div>
+          <div class="top-row"><span>2021–2023</span></div>
           <h3>Aruna</h3>
           <div class="role">Sustainability and Operations</div>
           <p>Indonesia’s largest integrated fisheries platform.</p>
         </article>
 
         <article class="work-card">
-          <div class="top-row"><span>2019 — 2021</span></div>
+          <div class="top-row"><span>2019–2021</span></div>
           <h3>New Energy Nexus</h3>
           <div class="role">Programs Lead, Indonesia</div>
           <p>A global network supporting clean energy entrepreneurs across Southeast Asia and beyond.</p>
@@ -1027,7 +1027,7 @@
 
       <div class="edu-grid">
         <article class="edu-card">
-          <div class="top-row"><span>2025 — 2026</span><span>Pittsburgh, USA</span></div>
+          <div class="top-row"><span>2025–2026</span><span>Pittsburgh, USA</span></div>
           <h3>Carnegie Mellon University</h3>
           <p class="program">Master of Integrated Innovation for Products and Services (MIIPS)</p>
         </article>
@@ -1123,7 +1123,7 @@
 <script>
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Smooth scroll for anchor links — instant under reduced motion, and the
+  // Smooth scroll for anchor links: instant under reduced motion, and the
   // target section reveals immediately so the jump never lands on faded content.
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
@@ -1139,7 +1139,7 @@
     });
   });
 
-  // Reveal on scroll — content is visible by default (see .js .reveal in CSS),
+  // Reveal on scroll: content is visible by default (see .js .reveal in CSS),
   // so this only enhances; it never gates visibility.
   const reveals = document.querySelectorAll('.reveal');
 
@@ -1164,7 +1164,7 @@
 
     reveals.forEach(el => io.observe(el));
 
-    // Hero is above the fold — reveal it on the next frame, no scroll needed.
+    // Hero is above the fold: reveal it on the next frame, no scroll needed.
     requestAnimationFrame(() => { const h = document.querySelector('.hero'); if (h) show(h); });
     // Safety net: if anything is still hidden after load, show it.
     window.addEventListener('load', () => {
