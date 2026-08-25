@@ -50,7 +50,9 @@
 
   *, *::before, *::after { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
-  html { overflow-x: hidden; }
+  /* clip, not hidden: hidden creates a scroll container that kills
+     position:sticky on the mobile nav; clip only clips. */
+  html { overflow-x: clip; }
 
   body {
     background: var(--color-canvas-white);
@@ -60,7 +62,7 @@
     font-size: var(--text-body);
     line-height: var(--leading-body);
     letter-spacing: var(--tracking-normal);
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -236,29 +238,24 @@
     text-wrap: pretty;
   }
 
+  /* Highlighter marker drawn as a wipeable bar behind the text. A background
+     gradient (not an absolutely-positioned pseudo) so it survives the span
+     wrapping across lines on narrow screens; box-decoration-break paints
+     each line fragment. Shown fully by default (no-JS / reduced-motion);
+     .js wipes it in with the hero reveal. */
   .hero-text p .accent {
-    position: relative;
-    z-index: 0;
     color: var(--color-charcoal-text);
+    background-image: linear-gradient(var(--color-highlight-yellow), var(--color-highlight-yellow));
+    background-repeat: no-repeat;
+    background-size: 100% 0.42em;
+    background-position: 0 92%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
-  /* Highlighter marker drawn as a wipeable bar behind the text. Shown fully by
-     default (no-JS / reduced-motion); .js wipes it in with the hero reveal. */
-  .hero-text p .accent::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 0.42em;
-    background: var(--color-highlight-yellow);
-    z-index: -1;
-    transform: scaleX(1);
-    transform-origin: left center;
+  .js .hero-text p .accent {
+    transition: background-size 550ms cubic-bezier(0.23, 1, 0.32, 1);
   }
-  .js .hero-text p .accent::before {
-    transition: transform 550ms cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  .js .hero:not(.in) .accent::before { transform: scaleX(0); }
+  .js .hero:not(.in) .accent { background-size: 0% 0.42em; }
 
   .hero-photo {
     position: relative;
@@ -440,7 +437,7 @@
 
   .now-card .tagline {
     font-size: var(--text-tagline);
-    line-height: 1.22;
+    line-height: 1.3;
     letter-spacing: var(--tracking-tight);
     margin: 0;
     color: var(--color-charcoal-text);
@@ -510,7 +507,7 @@
     text-transform: uppercase;
   }
 
-  .edu-card h4 {
+  .edu-card h3 {
     font-size: 32px;
     line-height: 1.1;
     letter-spacing: var(--tracking-tight);
@@ -555,7 +552,7 @@
     text-transform: uppercase;
   }
 
-  .work-card h4 {
+  .work-card h3 {
     font-size: 32px;
     line-height: 1.1;
     letter-spacing: var(--tracking-tight);
@@ -828,12 +825,20 @@
     }
     .nav-links { gap: 8px; }
 
-    /* Give inline links a real tap area without ballooning visually */
+    /* Give inline links a real tap area without ballooning visually.
+       Padding grows the hit area; the underline switches from border-bottom
+       (which would sit at the bottom of the tap box, detached from the text)
+       to text-decoration so it hugs the text. */
     .now-link,
     .contact-meta a {
       display: inline-block;
       min-height: 44px;
-      line-height: 44px;
+      padding: 10px 0;
+      line-height: 1.5;
+      border-bottom: none;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
     }
     footer a {
       display: inline-block;
@@ -842,6 +847,14 @@
       line-height: 28px;
     }
     footer { gap: 4px 16px; }
+  }
+
+  /* Phone + touch: compact pills so all four (Contact included) fit the
+     375px nav row instead of pushing Contact off-screen. The row still
+     scrolls as a fallback on very narrow screens. */
+  @media (pointer: coarse) and (max-width: 560px) {
+    .ghost-btn.small { padding: 12px 10px; font-size: 13px; }
+    .nav-links { gap: 5px; }
   }
 
   /* Safe-area insets for notched phones (viewport-fit=cover) */
@@ -882,7 +895,7 @@
 
     <!-- TOP NAV -->
     <nav class="top">
-      <div class="mark"><span class="dot"></span>AMP<span class="mark-loc"> / Pittsburgh</span></div>
+      <div class="mark"><span class="dot" aria-hidden="true"></span>AMP<span class="mark-loc"> / Pittsburgh</span></div>
       <div class="nav-links">
         <a href="#about" class="ghost-btn small">About</a>
         <a href="#now" class="ghost-btn small">Now</a>
@@ -914,7 +927,7 @@
         </div>
       </div>
 
-      <div class="scroll-cue">
+      <div class="scroll-cue" aria-hidden="true">
         Scroll
         <span class="arrow"></span>
       </div>
@@ -968,6 +981,7 @@
             <span class="k">Based</span>
             <span class="v">Pittsburgh, PA</span>
           </div>
+          <a class="now-link" href="https://hermesvision.io" target="_blank" rel="noopener">hermesvision.io →</a>
           <a class="now-link" href="#contact">Get in touch →</a>
         </div>
       </div>
@@ -983,21 +997,21 @@
       <div class="work-grid">
         <article class="work-card">
           <div class="top-row"><span>2023 — 2025</span></div>
-          <h4>LTKL</h4>
+          <h3>LTKL</h3>
           <div class="role">Portfolio and Investments</div>
-          <p>A district government association formed and managed by district governments to realize sustainable development that protects the environment and improves community welfare through mutual cooperation.</p>
+          <p>An association of Indonesian district governments advancing sustainable development and community welfare.</p>
         </article>
 
         <article class="work-card">
           <div class="top-row"><span>2021 — 2023</span></div>
-          <h4>Aruna</h4>
+          <h3>Aruna</h3>
           <div class="role">Sustainability and Operations</div>
           <p>Indonesia’s largest integrated fisheries platform.</p>
         </article>
 
         <article class="work-card">
           <div class="top-row"><span>2019 — 2021</span></div>
-          <h4>New Energy Nexus</h4>
+          <h3>New Energy Nexus</h3>
           <div class="role">Programs Lead, Indonesia</div>
           <p>A global network supporting clean energy entrepreneurs across Southeast Asia and beyond.</p>
         </article>
@@ -1014,13 +1028,13 @@
       <div class="edu-grid">
         <article class="edu-card">
           <div class="top-row"><span>2025 — 2026</span><span>Pittsburgh, USA</span></div>
-          <h4>Carnegie Mellon University</h4>
+          <h3>Carnegie Mellon University</h3>
           <p class="program">Master of Integrated Innovation for Products and Services (MIIPS)</p>
         </article>
 
         <article class="edu-card">
           <div class="top-row"><span>Undergraduate</span><span>Bandung, Indonesia</span></div>
-          <h4>Institut Teknologi Bandung</h4>
+          <h3>Institut Teknologi Bandung</h3>
           <p class="program">B.Sc., Meteorology and Atmospheric Science</p>
         </article>
       </div>
@@ -1107,7 +1121,10 @@
   </div>
 
 <script>
-  // Smooth scroll for anchor links
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Smooth scroll for anchor links — instant under reduced motion, and the
+  // target section reveals immediately so the jump never lands on faded content.
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
       const id = a.getAttribute('href');
@@ -1115,7 +1132,8 @@
         const el = document.querySelector(id);
         if (el) {
           e.preventDefault();
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (el.classList.contains('reveal')) el.classList.add('in');
+          el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
         }
       }
     });
@@ -1123,7 +1141,6 @@
 
   // Reveal on scroll — content is visible by default (see .js .reveal in CSS),
   // so this only enhances; it never gates visibility.
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reveals = document.querySelectorAll('.reveal');
 
   // Release the will-change compositor layer once the reveal has played.
@@ -1164,13 +1181,18 @@
     spyLinks.set(a.getAttribute('href').slice(1), a);
   });
   if (spyLinks.size && 'IntersectionObserver' in window) {
+    const clearSpy = () => spyLinks.forEach(a => {
+      a.classList.remove('active');
+      a.removeAttribute('aria-current');
+    });
     const spy = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        spyLinks.forEach(a => a.classList.remove('active'));
+        clearSpy();
         const link = spyLinks.get(entry.target.id);
-        if (!link) return;
+        if (!link) return; // hero: back at the top, no section active
         link.classList.add('active');
+        link.setAttribute('aria-current', 'true');
         const row = link.parentElement;
         if (row.scrollWidth > row.clientWidth) {
           row.scrollTo({
@@ -1184,6 +1206,9 @@
       const sec = document.getElementById(id);
       if (sec) spy.observe(sec);
     });
+    // Observing the hero lets the spy clear when the user returns to the top.
+    const hero = document.querySelector('.hero');
+    if (hero) spy.observe(hero);
   }
 </script>
 </body>
