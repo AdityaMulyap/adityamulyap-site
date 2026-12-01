@@ -74,16 +74,14 @@ figcaption { color: var(--muted); font-size: .85rem; }
 .pair, .trio { display: grid; gap: 1rem; }
 .narrow { max-width: 16rem; }
 
-/* Selected projects */
-.sel { display: grid; gap: 1.25rem; padding-top: 2rem; border-top: 1px solid var(--soft); }
-.sel:first-child { padding-top: 0; border-top: 0; }
-.sel h3 { font-size: 1.35rem; font-weight: normal; }
-.sel h3::after { content: none; }
-.sel .sub { color: var(--muted); font-size: .95rem; }
-.sel ul { list-style: disc; padding-left: 1.2rem; font-size: .95rem; }
-.sel li + li { margin-top: .2rem; }
-.sel .text { display: grid; gap: .6rem; align-content: start; }
-.sel .frame { align-self: start; }
+/* 3D model embed */
+.embed3d { position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--ink); overflow: hidden; background: #d4ccba; }
+.embed3d img, .embed3d iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.embed3d button { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: inherit; padding: .7rem 1.2rem; background: #fff; color: var(--ink); border: 1px solid var(--ink); cursor: pointer; }
+.embed3d button:hover, .embed3d button:focus-visible { background: var(--ink); color: #fff; }
+.plainlist { list-style: disc; padding-left: 1.2rem; }
+.plainlist li + li { margin-top: .25rem; }
+.src { color: var(--muted); font-size: .8rem; display: block; }
 
 /* Ruled grids (roadmaps, flows) */
 .grid { display: grid; border: 1px solid var(--ink); }
@@ -152,6 +150,13 @@ figcaption { color: var(--muted); font-size: .85rem; }
 .pipe .apps img { height: 6.5rem; width: auto; }
 .pipe .tab.under { background: #fff; }
 
+.months { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; }
+.months div { background: #f1f2f3; border: 1px solid var(--soft); border-radius: .5rem; padding: .5rem .6rem; }
+.months b { display: block; font-size: 1.15rem; }
+.months .on { background: #f4cf4f; border-color: #f4cf4f; }
+.months .end { background: var(--ink); color: #fff; border-color: var(--ink); }
+.months .end b { color: #f4cf4f; }
+
 .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem .75rem; }
 .chain .stage { display: grid; gap: .5rem; justify-items: center; text-align: center; flex: 1; }
 .chain .disc { width: 8rem; max-width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
@@ -180,7 +185,6 @@ figcaption { color: var(--muted); font-size: .85rem; }
   .project { grid-template-columns: 17rem 1fr; gap: 3rem; }
   .project > header { position: sticky; top: 1.5rem; align-self: start; }
   .pair { grid-template-columns: 1fr 1fr; }
-  .sel { grid-template-columns: 1fr 1.25fr; gap: 1.75rem; }
   .trio { grid-template-columns: repeat(3, 1fr); }
   .cols-3 { grid-template-columns: repeat(3, 1fr); }
   .cols-4 { grid-template-columns: repeat(4, 1fr); }
@@ -243,77 +247,198 @@ figcaption { color: var(--muted); font-size: .85rem; }
 
 <nav class="row" aria-label="Contents">
   <ol class="toc">
-    <li class="reveal"><a href="#selected"><span>2026</span><b>Selected projects</b><small>Hermes Vision, LMND, Amazon New Commerce, Family Table</small></a></li>
-    <li class="reveal"><a href="#district"><span>01</span><b>Local District Proof of Concept: Sustainable District Design</b><small>Lingkar Temu Kabupaten Lestari</small></a></li>
-    <li class="reveal"><a href="#aruna"><span>02</span><b>Company Supply Chain Digitalization</b><small>Aruna</small></a></li>
-    <li class="reveal"><a href="#seap"><span>03</span><b>Smart Energy Acceleration Program</b><small>New Energy Nexus Indonesia</small></a></li>
-    <li class="reveal"><a href="#mawas"><span>04</span><b>MAWAS: Multi-hydrometeorology-hazard Early Warning System</b><small>Engineering Meteorology Laboratory</small></a></li>
-    <li class="reveal"><a href="#wave"><span>05</span><b>5 kWp Wave Energy Generator</b><small>Personal consultation</small></a></li>
-    <li class="reveal"><a href="#wind"><span>06</span><b>Indonesia offshore wind energy</b><small>Side project</small></a></li>
+    <li class="reveal"><a href="#hermes"><span>01</span><b>Hermes Vision</b><small>Agriculture tech startup, 2026</small></a></li>
+    <li class="reveal"><a href="#lmnd"><span>02</span><b>LMND: Learning Money &amp; Decisions</b><small>1st place, FINNOVATION 2026</small></a></li>
+    <li class="reveal"><a href="#amazon"><span>03</span><b>Amazon New Commerce</b><small>Capstone, Carnegie Mellon University</small></a></li>
+    <li class="reveal"><a href="#district"><span>04</span><b>Local District Proof of Concept: Sustainable District Design</b><small>Lingkar Temu Kabupaten Lestari</small></a></li>
+    <li class="reveal"><a href="#aruna"><span>05</span><b>Company Supply Chain Digitalization</b><small>Aruna</small></a></li>
+    <li class="reveal"><a href="#seap"><span>06</span><b>Smart Energy Acceleration Program</b><small>New Energy Nexus Indonesia</small></a></li>
+    <li class="reveal"><a href="#mawas"><span>07</span><b>MAWAS: Multi-hydrometeorology-hazard Early Warning System</b><small>Engineering Meteorology Laboratory</small></a></li>
+    <li class="reveal"><a href="#wave"><span>08</span><b>5 kWp Wave Energy Generator</b><small>Personal consultation</small></a></li>
+    <li class="reveal"><a href="#wind"><span>09</span><b>Indonesia offshore wind energy</b><small>Side project</small></a></li>
+    <li class="reveal"><a href="#family-table"><span>10</span><b>Family Table</b><small>CSL Case Competition</small></a></li>
   </ol>
 </nav>
 
-<!-- Selected projects -->
-<section class="row project" id="selected">
+<!-- 01 -->
+<section class="row project" id="hermes">
   <header class="reveal">
-    <h2>Selected projects</h2>
+    <div class="num" aria-hidden="true">01</div>
+    <h2>Hermes Vision</h2>
     <dl class="meta">
-      <div><dt>Year</dt><dd>2026</dd></div>
-      <div><dt>Where</dt><dd>Carnegie Mellon University, Pittsburgh</dd></div>
+      <div><dt>Organization</dt><dd>Agriculture tech startup, Pittsburgh</dd></div>
+      <div><dt>Role</dt><dd>Founding Team Member, 2026</dd></div>
     </dl>
   </header>
   <div class="body">
-    <article class="sel reveal">
+    <ul class="stats reveal">
+      <li><b data-count="200" data-prefix="$" data-suffix="K">$200K</b><span>raised in funding</span></li>
+      <li><b data-count="3">3</b><span>customer letters of intent</span></li>
+      <li><b>2nd</b><span>place, McGinnis Venture Competition</span></li>
+    </ul>
+
+    <figure class="reveal">
       <div class="frame"><img src="img/proj-hermes-vision.webp" width="865" height="484" alt="Aerial photo of a field with the Hermes Vision logo and the line: Aerial intelligence for precision management"></div>
-      <div class="text">
-        <h3>Hermes Vision</h3>
-        <p class="sub">Founding Team Member, Agriculture Tech Startup, 2026</p>
-        <p>Aerial intelligence for precision management. Uses aerial imagery and computer vision to detect plant species. Launched mobile and desktop apps and secured 3 customer letters of intent.</p>
-        <ul>
-          <li>2nd Place, <a href="https://www.cmu.edu/tepper/news/stories/mcginnis-venture-competition-2026">McGinnis Venture Competition 2026</a> ($50K winner prize)</li>
-          <li><a href="https://www.pghtech.org/news-and-publications/Demo_26">Innovation Works Robotics Factory Accelerate</a>, AlphaLab 26 ($100K in funding)</li>
-          <li>NSF I-Corps Mid-Atlantic Regional Program, AgTech Cohort, Summer 2026</li>
-          <li><a href="https://www.linkedin.com/posts/innovation-works_venturebridge-activity-7468636512327380992-ERa9">Venture Bridge</a>, Swartz Center for Entrepreneurship, 2026</li>
-          <li>Semifinalist, <a href="https://umtoday.ca/stories/canadas-largest-business-plan-competition-returns-downtown-winnipeg">Stu Clark New Venture Competition 2026</a></li>
-          <li>Top 50 Planet-First Innovation, Imagine Next Global Innovation Challenge 2026</li>
-          <li>Semifinalist, Hult East National Competition 2026</li>
-        </ul>
-      </div>
-    </article>
+    </figure>
 
-    <article class="sel reveal">
-      <div class="frame"><img src="img/proj-lmnd.webp" width="537" height="301" loading="lazy" alt="LMND title slide: Squeeze more out of your summer paycheck. Scalable integrated financial program for young adults"></div>
-      <div class="text">
-        <h3>LMND: Learning Money &amp; Decisions</h3>
-        <p class="sub">1st Place, <a href="https://www.instagram.com/p/DfkEaDtFXOd/?img_index=4">FINNOVATION 2026</a>, team of 4</p>
-        <p>A financial program for young adults that helps a teenager make a first summer paycheck last.</p>
-      </div>
-    </article>
+    <div class="block reveal">
+      <h3>The product</h3>
+      <p>Aerial intelligence for precision management. Hermes Vision uses aerial imagery and computer vision to detect plant species.</p>
+    </div>
 
-    <article class="sel reveal">
-      <div class="frame"><img src="img/proj-amazon-new-commerce.webp" width="1200" height="665" loading="lazy" alt="Isometric drawing of a package pickup room with lockers, a conveyor, a counter and a lift, each part labeled with a letter"></div>
-      <div class="text">
-        <h3>Amazon New Commerce</h3>
-        <p class="sub">Capstone with Amazon City and Commerce Services, Carnegie Mellon University, May 2026, team of 5</p>
-        <p>System design for urban package delivery, built as a city-level proof of concept.</p>
-      </div>
-    </article>
+    <div class="block reveal">
+      <h3>The work</h3>
+      <ul class="plainlist">
+        <li>Raised $200K in funding and secured 3 customer letters of intent.</li>
+        <li>Launched mobile and desktop apps.</li>
+        <li>Improved the computer vision model for plant species detection.</li>
+      </ul>
+    </div>
 
-    <article class="sel reveal">
-      <div class="frame"><img src="img/proj-family-table.webp" width="1200" height="497" loading="lazy" alt="Family Table slide: a consent-based AI layer that sits between a family and their bank advisor"></div>
-      <div class="text">
-        <h3>Family Table</h3>
-        <p class="sub">CSL Case Competition</p>
-        <p>An AI layer that solves financing problems between family businesses and their banks.</p>
-      </div>
-    </article>
+    <div class="block reveal">
+      <h3>Recognition</h3>
+      <ul class="plainlist">
+        <li>2nd Place, <a href="https://www.cmu.edu/tepper/news/stories/mcginnis-venture-competition-2026">McGinnis Venture Competition 2026</a> ($50K winner prize)</li>
+        <li><a href="https://www.pghtech.org/news-and-publications/Demo_26">Innovation Works Robotics Factory Accelerate</a>, AlphaLab 26 ($100K in funding)</li>
+        <li>NSF I-Corps Mid-Atlantic Regional Program, AgTech Cohort, Summer 2026</li>
+        <li><a href="https://www.linkedin.com/posts/innovation-works_venturebridge-activity-7468636512327380992-ERa9">Venture Bridge</a>, Swartz Center for Entrepreneurship, 2026</li>
+        <li>Semifinalist, <a href="https://umtoday.ca/stories/canadas-largest-business-plan-competition-returns-downtown-winnipeg">Stu Clark New Venture Competition 2026</a></li>
+        <li>Top 50 Planet-First Innovation, Imagine Next Global Innovation Challenge 2026</li>
+        <li>Semifinalist, Hult East National Competition 2026</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<!-- 01 -->
+<!-- 02 -->
+<section class="row project" id="lmnd">
+  <header class="reveal">
+    <div class="num" aria-hidden="true">02</div>
+    <h2>LMND: Learning Money &amp; Decisions</h2>
+    <dl class="meta">
+      <div><dt>Competition</dt><dd><a href="https://www.instagram.com/p/DfkEaDtFXOd/?img_index=4">FINNOVATION 2026</a>, Beyond the Classroom</dd></div>
+      <div><dt>Result</dt><dd>1st place, team of 4</dd></div>
+    </dl>
+  </header>
+  <div class="body">
+    <ul class="stats reveal">
+      <li><b data-count="25" data-prefix="$" data-suffix="K">$25K</b><span>pilot budget</span></li>
+      <li><b data-count="6">6</b><span>month program</span></li>
+      <li><b data-count="200">200</b><span>students vs a waitlist group</span></li>
+      <li><b data-count="30" data-suffix="%">30%</b><span>of the cohort can save beyond summer, at most</span></li>
+    </ul>
+
+    <figure class="reveal">
+      <div class="frame"><img src="img/proj-lmnd.webp" width="537" height="301" alt="LMND title slide: Squeeze more out of your summer paycheck. Scalable integrated financial program for young adults"></div>
+      <figcaption>A scalable integrated financial program for young adults</figcaption>
+    </figure>
+
+    <div class="block reveal">
+      <h3>Meet Ayu</h3>
+      <p>Ayu is 17, a high school senior, learning to handle money with her first summer job. Her allowance is $200 a month and it is gone by mid month. Her first summer job pays $2,550 over 6 weeks.</p>
+    </div>
+
+    <blockquote class="reveal">&ldquo;My allowance never lasts. <strong>Now I have a summer job, and I&rsquo;m scared it&rsquo;ll go the same way.</strong>&rdquo;</blockquote>
+
+    <figure class="reveal">
+      <div class="frame"><img src="img/lmnd-ayu.webp" width="800" height="448" loading="lazy" alt="Slide: Ayu, 17, an impulse spender with her first summer job. A chart shows her money rising with summer paychecks and gone by October"></div>
+    </figure>
+
+    <div class="block reveal">
+      <h3>Without a plan, it leaks</h3>
+      <ul class="stats">
+        <li><b data-count="45" data-suffix="%">45%</b><span>of 18 to 29s could cover a $400 surprise with cash <i class="src">Fed SHED 2025</i></span></li>
+        <li><b data-count="48" data-suffix="%">48%</b><span>of US online betting is Gen Z <i class="src">BofA Institute, Jul 2026</i></span></li>
+        <li><b data-count="38" data-suffix="%">38%</b><span>is Gen Z&rsquo;s score on basic money questions, the lowest of any generation <i class="src">TIAA-GFLEC P-Fin 2026</i></span></li>
+      </ul>
+    </div>
+
+    <div class="block reveal">
+      <h3>The solution</h3>
+      <p>Every paycheck is split into three jars. A summer job paycheck of $870, found through the bank link, becomes $435 for fun now (50%), $348 for savings (40%) and $87 for a cushion (10%). The app has three parts: track, learn and together.</p>
+    </div>
+
+    <figure class="reveal">
+      <div class="frame"><img src="img/lmnd-solution.webp" width="800" height="448" loading="lazy" alt="Slide: an $870 payday split into three jars. $435 fun now, $348 savings, $87 cushion"></div>
+    </figure>
+
+    <div class="block reveal">
+      <h3>Inside a summer youth jobs program</h3>
+      <p>LMND runs inside a 6-month program: spring for the goal, summer for allocating the money, fall for the wrap-up. The bank link is read-only. Advisors see which students are on track and which are at risk, and the cohort view is anonymized.</p>
+      <p>Summer youth jobs programs are the main channel, with high schools and colleges. Students sign up at job orientation, the week before the first paycheck. Employers and worksites, banks and credit unions, and community groups support the program.</p>
+    </div>
+
+    <div class="block reveal">
+      <h3>Pilot measurement</h3>
+      <p>$25,000, 6 months, 200 students against a waitlist group. The main result we aim for: up to 30% of the cohort can save beyond summer. The share of students who save goes from 20% to 45% with LMND, against 20% to 28% in the control group.</p>
+      <div class="dia"><div class="months">
+        <div><b>Apr</b>Recruit via partners</div>
+        <div><b>May</b>Link bank, set slice</div>
+        <div class="on"><b>Jun</b>Paychecks sliced</div>
+        <div class="on"><b>Jul</b>Check in</div>
+        <div class="on"><b>Aug</b>Last paycheck</div>
+        <div class="end"><b>Sep</b>Final survey</div>
+      </div></div>
+      <p>Budget: $8,000 app, $6,000 workshop sessions, $5,000 participant incentives (200 &times; $25), $2,500 evaluation, $2,000 bank data, $1,500 contingency.</p>
+    </div>
+
+    <div class="block reveal">
+      <h3>Ayu, after LMND</h3>
+      <p>Ayu ends the summer with $1,020 in savings and a $255 extra cushion.</p>
+    </div>
+
+    <blockquote class="reveal">&ldquo;I still have fun with my money. <strong>But now I still have a lot of leftovers from my summer job.</strong>&rdquo;</blockquote>
+
+    <figure class="reveal">
+      <div class="frame"><img src="img/lmnd-after.webp" width="800" height="448" loading="lazy" alt="Slide: Ayu after LMND, now a planner. A chart shows her savings holding after summer, above a dashed cushion line"></div>
+    </figure>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="row project" id="amazon">
+  <header class="reveal">
+    <div class="num" aria-hidden="true">03</div>
+    <h2>Amazon New Commerce</h2>
+    <dl class="meta">
+      <div><dt>Organization</dt><dd>Capstone with Amazon City and Commerce Services, Carnegie Mellon University</dd></div>
+      <div><dt>Team</dt><dd>Team of 5, May 2026</dd></div>
+    </dl>
+  </header>
+  <div class="body">
+    <ul class="stats reveal">
+      <li><b data-count="1">1</b><span>New York block modeled</span></li>
+      <li><b data-count="6">6</b><span>fulfillment centers</span></li>
+      <li><b data-count="40">40</b><span>apartments</span></li>
+    </ul>
+
+    <div class="block reveal">
+      <h3>The project</h3>
+      <p>System design for urban package delivery, built as a city-level proof of concept.</p>
+    </div>
+
+    <figure class="reveal">
+      <div class="frame"><img src="img/proj-amazon-new-commerce.webp" width="1200" height="665" loading="lazy" alt="Isometric drawing of a package room with lockers, a conveyor, a counter and a lift, each part labeled with a letter"></div>
+    </figure>
+
+    <div class="block reveal">
+      <h3>The 3D model</h3>
+      <p>A working model of one New York block. Packages leave the fulfillment center, travel through underground tubes, and arrive inside the apartment, while the delivery van upstairs is still circling for parking. The model opens on the apartment building, cut away so you can see each floor.</p>
+    </div>
+
+    <figure class="reveal">
+      <div class="embed3d" id="embed3d">
+        <button type="button">Load the 3D model</button>
+      </div>
+      <figcaption>Drag to orbit, scroll to zoom, click a room to focus. <a href="amazon/">Open the full model</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 04 -->
 <section class="row project" id="district">
   <header class="reveal">
-    <div class="num" aria-hidden="true">01</div>
+    <div class="num" aria-hidden="true">04</div>
     <h2>Local District Proof of Concept: Sustainable District Design</h2>
     <dl class="meta">
       <div><dt>Organization</dt><dd>Lingkar Temu Kabupaten Lestari / Sustainable District Association</dd></div>
@@ -419,10 +544,10 @@ figcaption { color: var(--muted); font-size: .85rem; }
   </div>
 </section>
 
-<!-- 02 -->
+<!-- 05 -->
 <section class="row project" id="aruna">
   <header class="reveal">
-    <div class="num" aria-hidden="true">02</div>
+    <div class="num" aria-hidden="true">05</div>
     <h2>Company Supply Chain Digitalization Design</h2>
     <dl class="meta">
       <div><dt>Organization</dt><dd>Aruna</dd></div>
@@ -529,10 +654,10 @@ figcaption { color: var(--muted); font-size: .85rem; }
   </div>
 </section>
 
-<!-- 03 -->
+<!-- 06 -->
 <section class="row project" id="seap">
   <header class="reveal">
-    <div class="num" aria-hidden="true">03</div>
+    <div class="num" aria-hidden="true">06</div>
     <h2>Smart Energy Acceleration Program</h2>
     <dl class="meta">
       <div><dt>Organization</dt><dd>New Energy Nexus Indonesia</dd></div>
@@ -587,10 +712,10 @@ figcaption { color: var(--muted); font-size: .85rem; }
   </div>
 </section>
 
-<!-- 04 -->
+<!-- 07 -->
 <section class="row project" id="mawas">
   <header class="reveal">
-    <div class="num" aria-hidden="true">04</div>
+    <div class="num" aria-hidden="true">07</div>
     <h2>MAWAS: Multi-hydrometeorology-hazard Early Warning System</h2>
     <dl class="meta">
       <div><dt>Organization</dt><dd>Engineering Meteorology Laboratory</dd></div>
@@ -655,10 +780,10 @@ figcaption { color: var(--muted); font-size: .85rem; }
   </div>
 </section>
 
-<!-- 05 -->
+<!-- 08 -->
 <section class="row project" id="wave">
   <header class="reveal">
-    <div class="num" aria-hidden="true">05</div>
+    <div class="num" aria-hidden="true">08</div>
     <h2>5 kWp Wave Energy Generator</h2>
     <dl class="meta">
       <div><dt>Organization</dt><dd>Personal consultation</dd></div>
@@ -709,10 +834,10 @@ figcaption { color: var(--muted); font-size: .85rem; }
   </div>
 </section>
 
-<!-- 06 -->
+<!-- 09 -->
 <section class="row project" id="wind">
   <header class="reveal">
-    <div class="num" aria-hidden="true">06</div>
+    <div class="num" aria-hidden="true">09</div>
     <h2>Indonesia offshore wind energy: Initial wind resource potential perspective from dataset reanalysis</h2>
     <dl class="meta">
       <div><dt>Organization</dt><dd>Side project</dd></div>
@@ -736,6 +861,26 @@ figcaption { color: var(--muted); font-size: .85rem; }
   </div>
 </section>
 
+<!-- 10 -->
+<section class="row project" id="family-table">
+  <header class="reveal">
+    <div class="num" aria-hidden="true">10</div>
+    <h2>Family Table</h2>
+    <dl class="meta">
+      <div><dt>Competition</dt><dd>CSL Case Competition</dd></div>
+    </dl>
+  </header>
+  <div class="body">
+    <div class="block reveal">
+      <h3>The idea</h3>
+      <p>An AI layer that solves financing problems between family businesses and their banks.</p>
+    </div>
+    <figure class="reveal">
+      <div class="frame"><img src="img/proj-family-table.webp" width="1200" height="497" loading="lazy" alt="Family Table slide: a consent-based AI layer that sits between a family and their bank advisor"></div>
+    </figure>
+  </div>
+</section>
+
 <footer class="row foot">
   <p class="reveal">Thank you.</p>
   <p class="reveal" style="--i:1"><a href="../">&larr; Back to CV</a><br><a href="mailto:aditya.mulyap@gmail.com">aditya.mulyap@gmail.com</a></p>
@@ -753,6 +898,13 @@ figcaption { color: var(--muted); font-size: .85rem; }
     img.alt = ''; img.loading = 'lazy'; img.width = 120; img.height = 120;
     li.style.setProperty('--i', n); li.appendChild(img); wall.appendChild(li);
   }
+
+  var box = document.getElementById('embed3d');
+  box.querySelector('button').addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'amazon/?embed'; f.title = '3D model of the apartment building delivery system'; f.allow = 'fullscreen';
+    box.textContent = ''; box.appendChild(f);
+  });
 
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
