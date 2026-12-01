@@ -166,6 +166,8 @@ figcaption { color: var(--muted); font-size: .85rem; }
 .pipe .apps div { display: grid; gap: .4rem; justify-items: center; }
 .pipe .apps img { height: 6.5rem; width: auto; }
 
+.js .dia { overflow: hidden; }
+
 .scene { display: block; width: 100%; height: auto; overflow: visible; font: 12.5px Georgia, 'Times New Roman', serif; }
 .scene text { stroke: none; } .scene .tb { font-weight: 600; letter-spacing: .04em; }
 .scene .pp { transform-box: fill-box; transform-origin: 50% 100%; }
@@ -835,6 +837,16 @@ figcaption { color: var(--muted); font-size: .85rem; }
 
   document.querySelectorAll('.dia').forEach(function (d) {
     d.querySelectorAll('.box, .chip, .lab, .q, .band, .lane, .input, .plan').forEach(function (el, i) { el.style.setProperty('--i', i); });
+  });
+
+  // Shrink each diagram to the width of its sheet, so it never scrolls sideways.
+  function fit(d) {
+    var c = d.firstElementChild, w = parseFloat(getComputedStyle(c).minWidth) || 608;
+    c.style.zoom = Math.min(1, d.clientWidth / w);
+  }
+  document.querySelectorAll('.dia').forEach(function (d) {
+    fit(d);
+    if ('ResizeObserver' in window) new ResizeObserver(function () { fit(d); }).observe(d);
   });
 
   var targets = document.querySelectorAll('.reveal, .row, .logos, .flow, .dia');
