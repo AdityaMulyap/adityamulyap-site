@@ -68,17 +68,12 @@ blockquote { margin: 0; padding: 1rem 0 1rem 1rem; border-left: 1px solid var(--
 
 /* Figures */
 figure { display: grid; gap: .5rem; }
-.frame { overflow: hidden; border: 1px solid var(--ink); background: #fff; }
+.frame { display: block; overflow: hidden; border: 1px solid var(--ink); background: #fff; }
 .frame img { margin-inline: auto; }
 figcaption { color: var(--muted); font-size: .85rem; }
 .pair, .trio { display: grid; gap: 1rem; }
 .narrow { max-width: 16rem; }
 
-/* 3D model embed */
-.embed3d { position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--ink); overflow: hidden; background: #d4ccba; }
-.embed3d img, .embed3d iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
-.embed3d button { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: inherit; padding: .7rem 1.2rem; background: #fff; color: var(--ink); border: 1px solid var(--ink); cursor: pointer; }
-.embed3d button:hover, .embed3d button:focus-visible { background: var(--ink); color: #fff; }
 .plainlist { list-style: disc; padding-left: 1.2rem; }
 .plainlist li + li { margin-top: .25rem; }
 .src { color: var(--muted); font-size: .8rem; display: block; }
@@ -149,13 +144,6 @@ figcaption { color: var(--muted); font-size: .85rem; }
 .pipe .apps div { display: grid; gap: .3rem; justify-items: center; }
 .pipe .apps img { height: 6.5rem; width: auto; }
 .pipe .tab.under { background: #fff; }
-
-.months { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; }
-.months div { background: #f1f2f3; border: 1px solid var(--soft); border-radius: .5rem; padding: .5rem .6rem; }
-.months b { display: block; font-size: 1.15rem; }
-.months .on { background: #f4cf4f; border-color: #f4cf4f; }
-.months .end { background: var(--ink); color: #fff; border-color: var(--ink); }
-.months .end b { color: #f4cf4f; }
 
 .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem .75rem; }
 .chain .stage { display: grid; gap: .5rem; justify-items: center; text-align: center; flex: 1; }
@@ -273,8 +261,6 @@ figcaption { color: var(--muted); font-size: .85rem; }
   <div class="body">
     <ul class="stats reveal">
       <li><b data-count="200" data-prefix="$" data-suffix="K">$200K</b><span>raised in funding</span></li>
-      <li><b data-count="3">3</b><span>customer letters of intent</span></li>
-      <li><b>2nd</b><span>place, McGinnis Venture Competition</span></li>
     </ul>
 
     <figure class="reveal">
@@ -284,15 +270,6 @@ figcaption { color: var(--muted); font-size: .85rem; }
     <div class="block reveal">
       <h3>The product</h3>
       <p>Aerial intelligence for precision management. Hermes Vision uses aerial imagery and computer vision to detect plant species.</p>
-    </div>
-
-    <div class="block reveal">
-      <h3>The work</h3>
-      <ul class="plainlist">
-        <li>Raised $200K in funding and secured 3 customer letters of intent.</li>
-        <li>Launched mobile and desktop apps.</li>
-        <li>Improved the computer vision model for plant species detection.</li>
-      </ul>
     </div>
 
     <div class="block reveal">
@@ -321,20 +298,8 @@ figcaption { color: var(--muted); font-size: .85rem; }
     </dl>
   </header>
   <div class="body">
-    <ul class="stats reveal">
-      <li><b data-count="25" data-prefix="$" data-suffix="K">$25K</b><span>pilot budget</span></li>
-      <li><b data-count="6">6</b><span>month program</span></li>
-      <li><b data-count="200">200</b><span>students vs a waitlist group</span></li>
-      <li><b data-count="30" data-suffix="%">30%</b><span>of the cohort can save beyond summer, at most</span></li>
-    </ul>
-
-    <figure class="reveal">
-      <div class="frame"><img src="img/proj-lmnd.webp" width="537" height="301" alt="LMND title slide: Squeeze more out of your summer paycheck. Scalable integrated financial program for young adults"></div>
-      <figcaption>A scalable integrated financial program for young adults</figcaption>
-    </figure>
-
     <div class="block reveal">
-      <h3>Meet Ayu</h3>
+      <h3>The problem</h3>
       <p>Ayu is 17, a high school senior, learning to handle money with her first summer job. Her allowance is $200 a month and it is gone by mid month. Her first summer job pays $2,550 over 6 weeks.</p>
     </div>
 
@@ -362,36 +327,6 @@ figcaption { color: var(--muted); font-size: .85rem; }
       <div class="frame"><img src="img/lmnd-solution.webp" width="800" height="448" loading="lazy" alt="Slide: an $870 payday split into three jars. $435 fun now, $348 savings, $87 cushion"></div>
     </figure>
 
-    <div class="block reveal">
-      <h3>Inside a summer youth jobs program</h3>
-      <p>LMND runs inside a 6-month program: spring for the goal, summer for allocating the money, fall for the wrap-up. The bank link is read-only. Advisors see which students are on track and which are at risk, and the cohort view is anonymized.</p>
-      <p>Summer youth jobs programs are the main channel, with high schools and colleges. Students sign up at job orientation, the week before the first paycheck. Employers and worksites, banks and credit unions, and community groups support the program.</p>
-    </div>
-
-    <div class="block reveal">
-      <h3>Pilot measurement</h3>
-      <p>$25,000, 6 months, 200 students against a waitlist group. The main result we aim for: up to 30% of the cohort can save beyond summer. The share of students who save goes from 20% to 45% with LMND, against 20% to 28% in the control group.</p>
-      <div class="dia"><div class="months">
-        <div><b>Apr</b>Recruit via partners</div>
-        <div><b>May</b>Link bank, set slice</div>
-        <div class="on"><b>Jun</b>Paychecks sliced</div>
-        <div class="on"><b>Jul</b>Check in</div>
-        <div class="on"><b>Aug</b>Last paycheck</div>
-        <div class="end"><b>Sep</b>Final survey</div>
-      </div></div>
-      <p>Budget: $8,000 app, $6,000 workshop sessions, $5,000 participant incentives (200 &times; $25), $2,500 evaluation, $2,000 bank data, $1,500 contingency.</p>
-    </div>
-
-    <div class="block reveal">
-      <h3>Ayu, after LMND</h3>
-      <p>Ayu ends the summer with $1,020 in savings and a $255 extra cushion.</p>
-    </div>
-
-    <blockquote class="reveal">&ldquo;I still have fun with my money. <strong>But now I still have a lot of leftovers from my summer job.</strong>&rdquo;</blockquote>
-
-    <figure class="reveal">
-      <div class="frame"><img src="img/lmnd-after.webp" width="800" height="448" loading="lazy" alt="Slide: Ayu after LMND, now a planner. A chart shows her savings holding after summer, above a dashed cushion line"></div>
-    </figure>
   </div>
 </section>
 
@@ -406,12 +341,6 @@ figcaption { color: var(--muted); font-size: .85rem; }
     </dl>
   </header>
   <div class="body">
-    <ul class="stats reveal">
-      <li><b data-count="1">1</b><span>New York block modeled</span></li>
-      <li><b data-count="6">6</b><span>fulfillment centers</span></li>
-      <li><b data-count="40">40</b><span>apartments</span></li>
-    </ul>
-
     <div class="block reveal">
       <h3>The project</h3>
       <p>System design for urban package delivery, built as a city-level proof of concept.</p>
@@ -423,14 +352,12 @@ figcaption { color: var(--muted); font-size: .85rem; }
 
     <div class="block reveal">
       <h3>The 3D model</h3>
-      <p>A working model of one New York block. Packages leave the fulfillment center, travel through underground tubes, and arrive inside the apartment, while the delivery van upstairs is still circling for parking. The model opens on the apartment building, cut away so you can see each floor.</p>
+      <p>A working model of one New York block. Packages leave the fulfillment center, travel through underground tubes, and arrive inside the apartment, while the delivery van upstairs is still circling for parking.</p>
     </div>
 
     <figure class="reveal">
-      <div class="embed3d" id="embed3d">
-        <button type="button">Load the 3D model</button>
-      </div>
-      <figcaption>Drag to orbit, scroll to zoom, click a room to focus. <a href="amazon/">Open the full model</a></figcaption>
+      <a class="frame" href="amazon/"><img src="img/amazon-3d-model.webp" width="800" height="600" loading="lazy" alt="3D model of an apartment building cut away to show each floor, with packages arriving at the apartments"></a>
+      <figcaption><a href="amazon/">Open the full 3D model</a></figcaption>
     </figure>
   </div>
 </section>
@@ -898,13 +825,6 @@ figcaption { color: var(--muted); font-size: .85rem; }
     img.alt = ''; img.loading = 'lazy'; img.width = 120; img.height = 120;
     li.style.setProperty('--i', n); li.appendChild(img); wall.appendChild(li);
   }
-
-  var box = document.getElementById('embed3d');
-  box.querySelector('button').addEventListener('click', function () {
-    var f = document.createElement('iframe');
-    f.src = 'amazon/?embed'; f.title = '3D model of the apartment building delivery system'; f.allow = 'fullscreen';
-    box.textContent = ''; box.appendChild(f);
-  });
 
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
